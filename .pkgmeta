@@ -1,7 +1,0 @@
-package-as: QuestMaster_Voices_ZoneLore
-
-# The notes of the version being released (the packager sends them to Wago and the GitHub release).
-# A file starting with a dot is never packed into the addon itself.
-manual-changelog:
-  filename: .release-notes.md
-  markup-type: markdown

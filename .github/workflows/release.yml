@@ -1,12 +1,14 @@
-# A version tag (for example 3.24.0) packs the addon with the BigWigs packager and uploads it to
-# Wago (the project in the TOC's X-Wago-ID: ANz7Aj64) and to a GitHub release.
-# The Wago key is the repository secret WAGO_API_TOKEN.
+# A version tag (the TOC's version, for example 3.24.0) packs the addon as it is and uploads it to
+# Wago (project ANz7Aj64) and to a GitHub release - .github/release.sh. The Wago key is the
+# repository secret WAGO_API_TOKEN. Started by hand (Actions > Release > Run workflow) it only
+# packs and shows what it would upload.
 name: Release
 
 on:
   push:
     tags:
       - "*"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,14 +16,15 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
-      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check out the addon
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Pack and upload
-        uses: BigWigsMods/packager@v2
+        env:
+          ADDON: QuestMaster_Voices_ZoneLore
+          WAGO_ID: ANz7Aj64
+          WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+        run: bash .github/release.sh
