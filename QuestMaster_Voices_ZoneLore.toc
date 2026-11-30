@@ -1,0 +1,32 @@
+## Interface: 11508, 11509, 16000, 16001, 20505, 20506, 30405, 38000, 38001, 38002, 50503, 50504
+## Title: |cFFFFD700QuestMaster|r Voices: Zone Lore
+## Notes: The stories of zones and areas, read aloud by QuestMaster when you discover them (Settings > Voice > Places).
+## Notes-deDE: Die Geschichten der Zonen und Gebiete, von QuestMaster vorgelesen, wenn du sie entdeckst (Einstellungen > Stimmen > Orte).
+## Version: 1.0.1
+## Author: NEXUS.GG
+## LoadOnDemand: 1
+## Dependencies: QuestMaster
+## X-License: CC BY-SA 4.0 (narration and texts: warcraft.wiki.gg contributors, Spoken Audio: Places by Rusty Key); name tables MIT (see LICENSE).
+## X-Source: SpokenPlacesAudio 2.1.2
+
+Voices.lua
+Areas.lua
+Texts_enUS.lua
+Texts_deDE.lua
+Texts_esES.lua
+Texts_esMX.lua
+Texts_frFR.lua
+Texts_ptBR.lua
+Texts_ruRU.lua
+Texts_koKR.lua
+Texts_zhCN.lua
+Texts_zhTW.lua
+Aliases_deDE.lua
+Aliases_esES.lua
+Aliases_esMX.lua
+Aliases_frFR.lua
+Aliases_ptBR.lua
+Aliases_ruRU.lua
+Aliases_koKR.lua
+Aliases_zhCN.lua
+Aliases_zhTW.lua
