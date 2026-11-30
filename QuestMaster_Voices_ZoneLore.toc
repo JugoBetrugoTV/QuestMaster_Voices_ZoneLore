@@ -3,6 +3,7 @@
 ## Notes: The stories of zones and areas, read aloud by QuestMaster when you discover them (Settings > Voice > Places).
 ## Notes-deDE: Die Geschichten der Zonen und Gebiete, von QuestMaster vorgelesen, wenn du sie entdeckst (Einstellungen > Stimmen > Orte).
 ## Version: 1.0.1
+## X-Wago-ID: ANz7Aj64
 ## Author: NEXUS.GG
 ## LoadOnDemand: 1
 ## Dependencies: QuestMaster

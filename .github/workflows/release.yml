@@ -1,0 +1,27 @@
+# A version tag (for example 3.24.0) packs the addon with the BigWigs packager and uploads it to
+# Wago (the project in the TOC's X-Wago-ID: ANz7Aj64) and to a GitHub release.
+# The Wago key is the repository secret WAGO_API_TOKEN.
+name: Release
+
+on:
+  push:
+    tags:
+      - "*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out the addon
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Pack and upload
+        uses: BigWigsMods/packager@v2
