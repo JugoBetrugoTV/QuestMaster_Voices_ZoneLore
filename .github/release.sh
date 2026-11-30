@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Packs the addon exactly as it is in the repository (without the files starting with a dot) and
-# uploads it to Wago and to a GitHub release. Run by .github/workflows/release.yml on a version tag.
+# uploads it to a GitHub release and to Wago. Run by .github/workflows/release.yml on a version tag.
 #
 # Not the BigWigs packager: QuestMaster's TOCs list Classic Era and WoW Forever together on purpose
 # (the Forever client has loaded _Vanilla, _Camelot or _Forever), which the packager refuses.
@@ -72,6 +72,15 @@ if [[ -n "$DRY_RUN" ]]; then
     exit 0
 fi
 
+if gh release view "$TAG" >/dev/null 2>&1; then
+    gh release upload "$TAG" "$ZIP" --clobber
+else
+    gh release create "$TAG" "$ZIP" --title "$ADDON $TAG" --notes-file .release-notes.md
+fi
+echo "GitHub release: done."
+
+# Wago after GitHub: a file Wago refuses (too large, HTTP 413) still reaches players through the GitHub
+# release, and the run fails so it is seen. Run again once Wago takes it: the release is only updated.
 echo "Uploading $ADDON $TAG to https://addons.wago.io (project $WAGO_ID)"
 CODE="$(printf '%s' "$METADATA" | curl -sS --retry 3 --retry-delay 10 -w '%{http_code}' -o "$RUNNER_TEMP/wago.json" \
     -H "authorization: Bearer ${WAGO_API_TOKEN:?}" -H "accept: application/json" \
@@ -81,9 +90,3 @@ case "$CODE" in
     *) echo "Wago: error $CODE" >&2; cat "$RUNNER_TEMP/wago.json" >&2 || true; exit 1 ;;
 esac
 
-if gh release view "$TAG" >/dev/null 2>&1; then
-    gh release upload "$TAG" "$ZIP" --clobber
-else
-    gh release create "$TAG" "$ZIP" --title "$ADDON $TAG" --notes-file .release-notes.md
-fi
-echo "GitHub release: done."
